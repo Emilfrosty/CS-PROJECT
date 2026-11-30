@@ -1,10 +1,10 @@
 PRAGMA foreign_keys = ON;
 
 /* DROP TABLE IF EXISTS Author; */
-/* DROP TABLE IF EXISTS Article; */
+/* DROP TABLE IF EXISTS Article;  */
 /* DROP TABLE IF EXISTS Category; */
 /* DROP TABLE IF EXISTS ArticleWriter; */
-/* DROP TABLE IF EXISTS Art-Cat; */
+/* DROP TABLE IF EXISTS Art-Cat; */ 
 
 /* CREATE TABLE Author (
     AuthorID INTEGER PRIMARY KEY,
