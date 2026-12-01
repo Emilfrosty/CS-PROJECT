@@ -43,7 +43,7 @@ PRAGMA foreign_keys = ON;
     (1, "Vittoria", "Traverso");
  */
 
-/* INSERT INTO Article (ArticleID, Title, description, content, publishedAt)
+INSERT INTO Article (ArticleID, Title, description, content, publishedAt)
     VALUES 
     (1, 
     '"It''s like a vacation for the soul": The Italian hotel where guests live like monks',
@@ -74,9 +74,9 @@ PRAGMA foreign_keys = ON;
     Following the silent dinner on my first evening, I sit with five other guests around the fireplace in Eremito''s living room, where red woven carpets and low-lying ottomans create a warm, intimate atmosphere. Some guests share experiences of burnout that led them to intentionally look for a refuge where they could disconnect from the world for a while.
     Martino explains that some guests return regularly. "I think that for a lot of people, slowing down and having moments of silence can help focus on life''s deeper questions," she says. "It''s like a vacation for the soul."
     Kornelia Schwitzer is one such repeat guest. "One can almost feel a shared energy here. It''s like once you step into Eremito, you stop performing and you can just be," she says. "This, in today''s world, feels like a real luxury."
-    ",
+    "',
     '2026-12-29'
-    ); */
+    );
 
  /* INSERT INTO Category (categoryID, Name, active)
     VALUES
