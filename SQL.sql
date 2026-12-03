@@ -28,17 +28,17 @@ PRAGMA foreign_keys = ON;
 ); */ 
 
 /* CREATE TABLE ArticleWriters (
-    authorID INTEGER NOT NULL REFERENCES Author(AuthorID),
-    articleID INTEGER NOT NULL REFERENCES Article(ArticleID),
-    PRIMARY KEY (articleID, categoryID)
-); */
+    AuthorID INTEGER NOT NULL REFERENCES Author(AuthorID),
+    ArticleID INTEGER NOT NULL REFERENCES Article(ArticleID),
+    PRIMARY KEY (ArticleID, authorID)
+    ); */
 
 /* CREATE TABLE Art_Cat (
-    articleID INTEGER NOT NULL REFERENCES Article(ArticleID),
-    categoryID INTEGER NOT NULL REFERENCES Article(ArticleID),
-    PRIMARY KEY (articleID, categoryID)
-);
- */
+    ArticleID INTEGER NOT NULL REFERENCES Article(ArticleID),
+    CategoryID INTEGER NOT NULL REFERENCES Category(CategoryID),
+    PRIMARY KEY (ArticleID, CategoryID)
+    ); */
+
 
 /* INSERT INTO Author (AuthorID, firstName, lastName)
     VALUES 
@@ -143,7 +143,7 @@ PRAGMA foreign_keys = ON;
     '2026-12-3'); */
 
 
- /* INSERT INTO Category (categoryID, Name, active)
+/*  INSERT INTO Category (categoryID, Name, active)
     VALUES
     (1, "travel", true),
     (2, "computer science", false); */  
@@ -156,7 +156,7 @@ PRAGMA foreign_keys = ON;
     (3,3),
     (4,3); */
 
-/* INSERT INTO Art_Cat(articleID, categoryID)
+/* INSERT INTO Art_Cat(ArticleID, CategoryID)
     VALUES 
     (1,1),
     (2,1),
