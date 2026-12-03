@@ -25,22 +25,27 @@ PRAGMA foreign_keys = ON;
     CategoryID INTEGER PRIMARY KEY,
     Name TEXT NOT NULL,
     active BOOLEAN
-);  */
+); */ 
 
 /* CREATE TABLE ArticleWriters (
     authorID INTEGER NOT NULL REFERENCES Author(AuthorID),
-    articleID INTEGER NOT NULL REFERENCES Article(ArticleID)
+    articleID INTEGER NOT NULL REFERENCES Article(ArticleID),
+    PRIMARY KEY (articleID, categoryID)
 ); */
 
 /* CREATE TABLE Art_Cat (
     articleID INTEGER NOT NULL REFERENCES Article(ArticleID),
-    categoryID INTEGER NOT NULL REFERENCES Article(ArticleID)
-); */
-
+    categoryID INTEGER NOT NULL REFERENCES Article(ArticleID),
+    PRIMARY KEY (articleID, categoryID)
+);
+ */
 
 /* INSERT INTO Author (AuthorID, firstName, lastName)
     VALUES 
-    (1, "Vittoria", "Traverso");
+    (1, "Vittoria", "Traverso"),
+    (2, "Emil", "Frost"),
+    (3, "Mikkel", "Poulsen"),
+    (4, "Nova", "Sewerin");
  */
 
 /* INSERT INTO Article (ArticleID, Title, description, content, publishedAt)
@@ -127,19 +132,32 @@ PRAGMA foreign_keys = ON;
     Chiuch adds that part of the answer lies in creating awareness. "I always tell visitors about Venice''s challenges like the negative impact of cruise ships," she said, "and I give tips on how to get off the beaten path and avoid stopping in congested areas."
     She also thinks that promoting sustainable practices can make visitors more aware of their role in preserving the city. "I always tell visitors that Venice is part of our collective human heritage," she said, "so it is our collective responsibility to preserve its beauty."',
 
-    '2023-04-29'); */
+    '2023-04-29'),
+
+    (3, 'The art of building a news website',
+
+    'a database, rest api and a frontend: how integrate all 3 components of a website',
+    
+    'The way to integrate all these 3 components is quite simpel. You code a database, you code some API''s you code a frontend. simple.',
+
+    '2026-12-3'); */
 
 
  /* INSERT INTO Category (categoryID, Name, active)
     VALUES
-    (1, "travel", true);  */ 
+    (1, "travel", true),
+    (2, "computer science", false); */  
 
 /* INSERT INTO ArticleWriters(authorID, articleID)
     VALUES
     (1,1),
-    (1,2); */
+    (1,2),
+    (2,3),
+    (3,3),
+    (4,3); */
 
 /* INSERT INTO Art_Cat(articleID, categoryID)
     VALUES 
     (1,1),
-    (2,1); */
+    (2,1),
+    (3,2); */
