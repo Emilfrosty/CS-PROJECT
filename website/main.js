@@ -34,7 +34,7 @@ const app = {
             await axios.get(API)
             .then((response)=>{
                 console.log("Repsonse!!")
-                this.responsedata = response.data // For testing purposes
+                //this.responsedata = response.data // For testing purposes
                 this.title = jsonObject.title
                 this.description = jsonObject.description
 
