@@ -2,10 +2,14 @@
 
 const API = "https://api.adviceslip.com/advice" // WIP, add API path here
 
-const app = {
+const app ={
     data() {
         return {
-            responsedata: {}
+            responsedata: {},
+            title: {},
+            description: {},
+            author: {},
+            content: {}
         }
     },
     methods: {
@@ -14,6 +18,10 @@ const app = {
             .then((response)=>{
                 console.log("Repsonse!!")
                 this.responsedata = response.data
+                this.title = "Test title"
+                this.description = "Test description"
+                this.authors = "Test authors"
+                this.content = "Test content"
             })
             .catch((error)=>{
                 console.log(error)
