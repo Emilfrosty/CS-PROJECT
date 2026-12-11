@@ -1,5 +1,9 @@
 // Make json object here
 
+// Json test stuff here (remove later)
+const jsonString = "{ 'arid':1, 'authors': [ {'firstName':'Nova Ravn Rasmussen','lastName':'Sewerin'} {'firstName':'Emil Frost','lastName':'Andersen'} ], 'title':'Poop', 'description':'Yep, that\'s poop!', 'content':'There\'s a lot of poop', 'publishedAt':'20 October 2026 16:48 UTC' } "
+const json = JSON.parse(jsonString);
+
 const API = "https://api.adviceslip.com/advice" // WIP, add API path here
 
 const app = {
