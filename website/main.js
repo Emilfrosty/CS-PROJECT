@@ -50,6 +50,8 @@ const app = {
                 }
                 
                 this.content = jsonObject.content
+
+                document.title = jsonObject.title; // Changes the <title> tag
             })
             .catch((error)=>{
                 console.log(error)
