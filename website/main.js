@@ -2,7 +2,7 @@
 
 const API = "https://api.adviceslip.com/advice" // WIP, add API path here
 
-const app = Vue.createApp({
+const app = {
     data() {
         return {
             responsedata: {}
@@ -14,7 +14,6 @@ const app = Vue.createApp({
             .then((response)=>{
                 console.log("Repsonse!!")
                 this.responsedata = response.data
-                this.responsedata = "testTHEN"
             })
             .catch((error)=>{
                 console.log(error)
@@ -27,10 +26,9 @@ const app = Vue.createApp({
         console.log("Mounted!")
         this.fetchAPI()
     }
-  })
+  }
 
 const mountedApp = Vue.createApp(app).mount('#app')
 
-mountedApp.fetchAPI()
-console.log("aaa")
+
   
