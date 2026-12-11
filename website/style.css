@@ -1,6 +1,9 @@
 body {
     font-family: Arial, Helvetica, sans-serif;
-    white-space: pre-line; /* I dont get how this works, but it does */
+}
+
+#app {
+    white-space: pre-wrap; /* I dont get how this works, but it does */
 }
 
 .title {
