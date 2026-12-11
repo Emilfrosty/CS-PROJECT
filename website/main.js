@@ -10,9 +10,10 @@
 
 // This json string also 100% works
 const jsonString = '{"title":"Test title", "description":"Test description", "authors":[{"firstName":"Nova Ravn Rasmussen","lastName":"Sewerin"}, {"firstName":"Emil Frost","lastName":"Andersen"}, {"firstName":"Mikkel Gliese","lastName":"Poulsen"}], "content":"Test content"}';
+const jsonDummyData = '{"title":"RUC students learn how to use Vue.js and Axios", "description":"In a small group room at Roskilde University, a group of 3 students have finally managed to learn how Vue.js and Axios work.", "authors":[{"firstName":"Nova Ravn Rasmussen","lastName":"Sewerin"}, {"firstName":"Emil Frost","lastName":"Andersen"}, {"firstName":"Mikkel Gliese","lastName":"Poulsen"}], "content":"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam eget lacinia odio. Cras posuere auctor libero, at blandit tellus pulvinar vel. Aliquam posuere dictum urna sed laoreet. Donec sit amet finibus arcu. Praesent tortor risus, porttitor semper urna vitae, hendrerit mollis mauris. Nunc tristique nec nisi sed elementum. Nunc aliquam in massa non sodales. Nam rutrum metus orci, nec euismod nisi aliquam nec. Praesent magna erat, ultricies in lorem eget, tempus fermentum nibh. Nulla nec fermentum lacus. Pellentesque eu purus ut diam facilisis gravida eu quis enim.\\n\\nPellentesque tincidunt vel erat vel congue. Nam quis luctus est, eu commodo orci. Vivamus ac dui eget elit auctor porttitor vitae et nulla. Integer feugiat posuere libero ac pretium. Proin ut ipsum ex. Aenean eu sollicitudin ligula. Praesent ut odio volutpat, lacinia lacus in, consectetur turpis. Nullam posuere ante leo, eu imperdiet purus rutrum eget. Nullam efficitur orci vel malesuada pellentesque. Nullam ac augue sagittis, scelerisque elit ac, commodo orci."}';
 
 // json parse!
-const jsonObject = JSON.parse(jsonString);
+const jsonObject = JSON.parse(jsonDummyData);
 
 
 
