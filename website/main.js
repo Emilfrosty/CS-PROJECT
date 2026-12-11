@@ -2,7 +2,7 @@
 
 const API = "https://api.adviceslip.com/advice" // WIP, add API path here
 
-const app ={
+const app = {
     data() {
         return {
             responsedata: {},
