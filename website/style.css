@@ -1,0 +1,31 @@
+body {
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+#app {
+    white-space: pre-wrap; /* I dont get how this works, but it does */
+}
+
+.title {
+    font-weight: bold;
+    font-size: 50px;
+    margin-bottom: 1px;
+}
+
+.description {
+    font-size: 20;
+    color: gray;
+    margin-top: 1px;
+    margin-bottom: 3px;
+}
+
+.authors {
+    font-style: italic;
+    color: darkgray;
+    font-size: 10;
+    margin-top: 3px;
+}
+
+.content {
+
+}
