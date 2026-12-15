@@ -17,7 +17,8 @@ const jsonObject = JSON.parse(jsonDummyData);
 
 
 
-const API = "https://api.adviceslip.com/advice" // WIP, add API path here
+const testAPI = "https://api.adviceslip.com/advice" // WIP, add API path here
+const API = "localhost:8080/api" // Actual API
 
 const app = {
     data() {
@@ -30,8 +31,9 @@ const app = {
         }
     },
     methods: {
-        async fetchAPI() {
-            await axios.get(API)
+        // Test API method
+        async fetchTestAPI() {
+            await axios.get(testAPI)
             .then((response)=>{
                 console.log("Repsonse!!")
                 //this.responsedata = response.data // For testing purposes
@@ -58,11 +60,23 @@ const app = {
                 this.responsedata = "testERROR"
             })
             // This is where we fetch the api
+        },
+
+        // Get article
+        async getArticle(articleID) {
+            await axios.get(API + "/articles/" + articleID)
+            .then((response)=>{
+                this.responsedata = response.data // For testing purposes
+            })
+            .catch((error)=>{
+                console.log(error)
+            })
         }
     },
     mounted(){
         console.log("Mounted!")
-        this.fetchAPI()
+        //this.fetchTestAPI()
+        this.getArticle(3)
     }
   }
 
