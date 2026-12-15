@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>News article</title>
+    <!-- Import Styles -->
+    <!--<link rel="stylesheet" href="./assets/styles.css" /> -->
+    <link rel="stylesheet" href="./style.css">
+  </head>
+  <body>
+    <div style="margin: auto; width: 50%" id="app">
+        {{responsedata}}
+        <h1 class="title">{{title}}</h1>
+        <p class="description">{{description}}</p>
+        <p class="authors">{{authors}}</p>
+        <p class="content">{{content}}</p>
+    </div>
+
+
+
+    <!-- Import Axios -->
+    <script src="https://unpkg.com/axios@1.20.0/dist/axios.min.js"></script>
+
+    <!-- Import Vue.js -->
+    <script src="https://unpkg.com/vue@3.0.11/dist/vue.global.js"></script>
+
+    <!-- Import App -->
+    <script src="./main.js"></script>
+
+    <!-- Mount App -->
+    <!--
+    <script>
+      const mountedApp = app.mount('#app')
+    </script>
+    -->
+  </body>
+</html>
