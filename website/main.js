@@ -105,7 +105,37 @@ const app = {
     }
   }
 
-const mountedApp = Vue.createApp(app).mount('#app')
+const indexApp = {
+    data() {
+        return {
+            articles: {}
+        }
+    },
+    methods: {
+        async getArticles() {
+            let articles = [
+                //"articles":[]
+            ]
+            
+            for (i = 1; i < 3; i++) {
+                await axios.get(API + "/articles/" + i)
+                .then((response)=>{
+                    articles.push(response.data)
+                    this.articles = articles
+                })
+                .catch((error)=>{
+                    console.log(error)
+                })
+            }
+        }
+    },
+    mounted(){
+        this.getArticles()
+    }
+}
 
+
+const mountedApp = Vue.createApp(app).mount('#app')
+const mountedIndexApp = Vue.createApp(indexApp).mount("#indexApp")
 
   

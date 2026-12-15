@@ -8,12 +8,31 @@
     <link rel="stylesheet" href="./style.css">
   </head>
   <body>
-    <div style="margin: auto; width: 50%" id="app">
-        <!-- {{responsedata}} -->
+    <div class="app" style="margin: auto; width: 50%" id="indexApp">
+        <!-- {{responsedata}} 
         <h1 class="title">{{title}}</h1>
         <p class="description">{{description}}</p>
         <p class="authors">{{authors}}</p>
         <p class="content">{{content}}</p>
+        -->
+
+        <!--{{articles}}-->
+
+        <!---->
+        <h1>News Website</h1>
+        <div v-for="article in articles" :key="article.articleId">
+          <div class="articleBox">
+            <p class="title">
+              <a href="article.html?=p">{{article.title}}</a>
+            </p>
+            <p class="description">{{article.description}}</p>
+            <p class="authors">Authors here</p>
+          </div>
+        </div>
+      
+        <!--<p class="description" v-for="value in "></p>-->
+
+        <!--<p v-for="article in articles">{{articles}}</p>-->
     </div>
 
 
