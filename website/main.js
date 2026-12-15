@@ -67,6 +67,24 @@ const app = {
             await axios.get(API + "/articles/" + articleID)
             .then((response)=>{
                 this.responsedata = response.data // For testing purposes
+
+                this.title = response.data.title
+                this.description = response.data.description
+
+                // For loop adding all the author names to this.authors
+                this.authors = ""
+                for (i = 0; i < response.data.authors.length; i++) {
+                    this.authors += response.data.authors[i].firstName
+                    this.authors += " "
+                    this.authors += response.data.authors[i].lastName
+                    if (i+1 < response.data.authors.length) {
+                        this.authors += ", "
+                    }
+                }
+                
+                this.content = response.data.content
+
+                document.title = response.data.title; // Changes the <title> tag
             })
             .catch((error)=>{
                 console.log(error)
