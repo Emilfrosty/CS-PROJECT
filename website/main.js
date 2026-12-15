@@ -98,7 +98,7 @@ const app = {
         const queryString = window.location.search;
         console.log(queryString);
         const urlParams = new URLSearchParams(queryString);
-        articleID = urlParams.get("id")
+        articleID = urlParams.get("articleID")
         console.log(articleID)
 
         this.getArticle(articleID)
