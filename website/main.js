@@ -94,7 +94,14 @@ const app = {
     mounted(){
         console.log("Mounted!")
         //this.fetchTestAPI()
-        this.getArticle(3)
+
+        const queryString = window.location.search;
+        console.log(queryString);
+        const urlParams = new URLSearchParams(queryString);
+        articleID = urlParams.get("id")
+        console.log(articleID)
+
+        this.getArticle(articleID)
     }
   }
 
