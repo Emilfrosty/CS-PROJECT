@@ -18,7 +18,7 @@ const jsonObject = JSON.parse(jsonDummyData);
 
 
 const testAPI = "https://api.adviceslip.com/advice" // WIP, add API path here
-const API = "localhost:8080/api" // Actual API
+const API = "http://127.0.0.1:8080/api" // Actual API
 
 const app = {
     data() {
