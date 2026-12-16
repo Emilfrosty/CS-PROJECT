@@ -117,16 +117,17 @@ const indexApp = {
                 //"articles":[]
             ]
             
-            for (i = 1; i < 3; i++) {
+            for (i = 1; i <= 10; i++) {
                 await axios.get(API + "/articles/" + i)
                 .then((response)=>{
                     articles.push(response.data)
-                    this.articles = articles
                 })
                 .catch((error)=>{
                     console.log(error)
                 })
             }
+
+            this.articles = articles
         }
     },
     mounted(){
