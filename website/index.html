@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <title>News article</title>
+    <title>News website</title>
     <!-- Import Styles -->
     <!--<link rel="stylesheet" href="./assets/styles.css" /> -->
     <link rel="stylesheet" href="./style.css">
@@ -20,6 +20,12 @@
 
         <!---->
         <h1>News Website</h1>
+        <div class="createArticleBox">
+          <h2>Create new article</h2>
+          <p>PUT FORM FOR ARTICLE CREATION HERE</p>
+        </div>
+
+        <!-- Displays articles -->
         <div v-for="article in articles" :key="article.articleId">
           <div class="articleBox">
             <p class="title">
