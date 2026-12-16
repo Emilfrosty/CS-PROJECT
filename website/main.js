@@ -20,7 +20,7 @@ const jsonObject = JSON.parse(jsonDummyData);
 const testAPI = "https://api.adviceslip.com/advice" // WIP, add API path here
 const API = "http://127.0.0.1:8080/api" // Actual API
 
-const app = {
+const articleApp = {
     data() {
         return {
             responsedata: {},
@@ -154,7 +154,7 @@ const indexApp = {
 }
 
 
-const mountedApp = Vue.createApp(app).mount('#app')
+const mountedArticleApp = Vue.createApp(articleApp).mount('#articleApp')
 const mountedIndexApp = Vue.createApp(indexApp).mount("#indexApp")
 
   
