@@ -140,8 +140,12 @@ const indexApp = {
                     console.log(error)
                 })
             }
+            
+            // Reverses the order of the articles
+            let sortedArticles = articles.reverse();
+            console.log(sortedArticles)
 
-            this.articles = articles
+            this.articles = sortedArticles
         }
     },
     mounted(){
