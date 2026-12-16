@@ -10,10 +10,23 @@
   <body>
     <div class="app" style="margin: auto; width: 50%" id="articleApp">
         <!-- {{responsedata}} -->
-        <h1 class="title">{{title}}</h1>
-        <p class="description">{{description}}</p>
-        <p class="authors">{{authors}}</p>
-        <p class="content">{{content}}</p>
+        {{articles}}
+        <h1 class="title">{{article.title}}</h1>
+        <p class="description">{{article.description}}</p>
+        <p class="authors">{{article.authors}}</p>
+
+        <p class="authors"> 
+            <!--If there are 3 or fewer authors, write all their names comma separated-->
+            <span v-if="article.authors.length <= 3" v-for="author in article.authors" :key="author.authorId">
+                {{author.firstName}} {{author.lastName}}<span v-if="article.authors.indexOf(author) < article.authors.length-1">, </span>
+            </span>
+            <!--Else, write the first name + how many more authors there are-->
+            <span v-else>
+                {{article.authors[0].firstName}} {{article.authors[0].lastName}} + {{article.authors.length-1}} more
+            </span>
+        </p>
+        
+        <p class="content">{{article.content}}</p>
     </div>
 
 

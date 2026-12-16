@@ -17,57 +17,28 @@ const jsonObject = JSON.parse(jsonDummyData);
 
 
 
-const testAPI = "https://api.adviceslip.com/advice" // WIP, add API path here
 const API = "http://127.0.0.1:8080/api" // Actual API
 
 const articleApp = {
     data() {
         return {
-            responsedata: {},
-            title: {},
-            description: {},
-            author: {},
-            content: {}
+            //responsedata: {},
+            //title: {},
+            //description: {},
+            //author: {},
+            //content: {},
+            article: {}
         }
     },
     methods: {
-        // Test API method
-        async fetchTestAPI() {
-            await axios.get(testAPI)
-            .then((response)=>{
-                console.log("Repsonse!!")
-                //this.responsedata = response.data // For testing purposes
-                this.title = jsonObject.title
-                this.description = jsonObject.description
-
-                // For loop adding all the author names to this.authors
-                this.authors = ""
-                for (i = 0; i < jsonObject.authors.length; i++) {
-                    this.authors += jsonObject.authors[i].firstName
-                    this.authors += " "
-                    this.authors += jsonObject.authors[i].lastName
-                    if (i+1 < jsonObject.authors.length) {
-                        this.authors += ", "
-                    }
-                }
-                
-                this.content = jsonObject.content
-
-                document.title = jsonObject.title; // Changes the <title> tag
-            })
-            .catch((error)=>{
-                console.log(error)
-                this.responsedata = "testERROR"
-            })
-            // This is where we fetch the api
-        },
-
         // Get article
         async getArticle(articleID) {
             await axios.get(API + "/articles/" + articleID)
             .then((response)=>{
                 this.responsedata = response.data // For testing purposes
+                this.article = response.data
 
+                /*
                 this.title = response.data.title
                 this.description = response.data.description
 
@@ -83,7 +54,7 @@ const articleApp = {
                 }
                 
                 this.content = response.data.content
-
+                */
                 document.title = response.data.title; // Changes the <title> tag
             })
             .catch((error)=>{
@@ -92,9 +63,7 @@ const articleApp = {
         }
     },
     mounted(){
-        console.log("Mounted!")
-        //this.fetchTestAPI()
-
+        // Gets articleID parameter from url
         const queryString = window.location.search;
         console.log(queryString);
         const urlParams = new URLSearchParams(queryString);
