@@ -103,7 +103,7 @@ const app = {
 
         this.getArticle(articleID)
     }
-  }
+}
 
 const indexApp = {
     data() {

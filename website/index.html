@@ -23,10 +23,12 @@
         <div v-for="article in articles" :key="article.articleId">
           <div class="articleBox">
             <p class="title">
-              <a href="article.html?=p">{{article.title}}</a>
+              <!--<a href="article.html?articleID=3">{{article.title}}</a>-->
+              <a v-bind:href="`article.html?articleID=${article.articleId}`">{{article.title}}</a>
             </p>
             <p class="description">{{article.description}}</p>
             <p class="authors">Authors here</p>
+            <!--<p class="authors" v-for="author in authors">{{author.firstName}}</p>-->
           </div>
         </div>
       
