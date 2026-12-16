@@ -2,6 +2,8 @@ package com.example.demo;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.time.Instant;
+import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Optional;
@@ -10,6 +12,7 @@ import java.util.Set;
 import org.springframework.http.HttpStatus;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 @Repository
@@ -72,8 +75,71 @@ public class SqliteArticleRepository implements ArticleRepository {
     }
 
     @Override
+    @Transactional
     public int create(CreateArticle input) {
-        throw new ResponseStatusException(HttpStatus.NOT_IMPLEMENTED,
-            "Oprettelse af artikler i SQLite er endnu ikke implementeret.");
+        if (input.title() == null || input.title().isBlank()
+                || input.content() == null || input.content().isBlank()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                    "Artiklen skal have en titel og en tekst.");
+        }
+
+        int articleId = db.sql("""
+                INSERT INTO Article (title, description, content, publishedAt)
+                VALUES (:title, :description, :content, :publishedAt)
+                RETURNING articleID
+                """)
+                .param("title", input.title())
+                .param("description", input.description())
+                .param("content", input.content())
+                .param("publishedAt", Instant.now().toString())
+                .query(Integer.class)
+                .single();
+
+        addAuthors(articleId, input.authorIds());
+        addCategories(articleId, input.categoryIds());
+        return articleId;
+    }
+
+    private void addAuthors(int articleId, List<Integer> authorIds) {
+        if (authorIds == null || authorIds.isEmpty()) {
+            return;
+        }
+
+        // Indsæt kun eksisterende forfattere. Gentagne ID'er tæller én gang.
+        Set<Integer> ids = new HashSet<>(authorIds);
+        int inserted = db.sql("""
+                INSERT INTO ArticleWriters (articleID, authorID)
+                SELECT :articleId, authorID FROM Author
+                WHERE authorID IN (:ids)
+                """)
+                .param("articleId", articleId)
+                .param("ids", ids)
+                .update();
+
+        if (inserted != ids.size()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                    "Mindst ét forfatter-ID findes ikke.");
+        }
+    }
+
+    private void addCategories(int articleId, List<Integer> categoryIds) {
+        if (categoryIds == null || categoryIds.isEmpty()) {
+            return;
+        }
+
+        Set<Integer> ids = new HashSet<>(categoryIds);
+        int inserted = db.sql("""
+                INSERT INTO Art_Cat (articleID, categoryID)
+                SELECT :articleId, categoryID FROM Category
+                WHERE categoryID IN (:ids)
+                """)
+                .param("articleId", articleId)
+                .param("ids", ids)
+                .update();
+
+        if (inserted != ids.size()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                    "Mindst ét kategori-ID findes ikke.");
+        }
     }
 }
