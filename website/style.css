@@ -2,8 +2,13 @@ body {
     font-family: Arial, Helvetica, sans-serif;
 }
 
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
 .app {
-    white-space: pre-wrap; /* I dont get how this works, but it does */
+    white-space: pre-wrap;
 }
 
 .articleBox {
