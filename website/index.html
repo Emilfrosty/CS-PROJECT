@@ -30,8 +30,13 @@
             <p class="description">{{article.description}}</p>
 
             <p class="authors"> 
-              <span v-for="author in article.authors" :key="author.authorId">
+              <!--If there are 3 or fewer authors, write all their names comma separated-->
+              <span v-if="article.authors.length <= 3" v-for="author in article.authors" :key="author.authorId">
                 {{author.firstName}} {{author.lastName}}<span v-if="article.authors.indexOf(author) < article.authors.length-1">, </span>
+              </span>
+              <!--Else, write the first name + how many more authors there are-->
+              <span v-else>
+                {{article.authors[0].firstName}} {{article.authors[0].lastName}} + {{article.authors.length-1}} more
               </span>
             </p>
           </div>
