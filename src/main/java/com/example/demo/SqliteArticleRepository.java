@@ -2,8 +2,6 @@ package com.example.demo;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.time.Instant;
-import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Optional;
@@ -12,7 +10,6 @@ import java.util.Set;
 import org.springframework.http.HttpStatus;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
-import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 @Repository
@@ -74,3 +71,9 @@ public class SqliteArticleRepository implements ArticleRepository {
                 List.copyOf(authors), List.copyOf(categoryIds), publishedAt));
     }
 
+    @Override
+    public int create(CreateArticle input) {
+        throw new ResponseStatusException(HttpStatus.NOT_IMPLEMENTED,
+            "Oprettelse af artikler i SQLite er endnu ikke implementeret.");
+    }
+}
