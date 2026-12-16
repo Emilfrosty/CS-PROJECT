@@ -117,6 +117,20 @@ const indexApp = {
                 //"articles":[]
             ]
             
+            // Debug test
+            /*await axios.get(API + "/articles/")
+            .then((response)=>{
+                console.log(response.data)
+            })
+            .catch((error)=>{
+                console.log("Help our code is cooked")
+                console.log(error)
+            })*/
+
+            
+            // This for loop is currently set to loop until a hardcoded number (10), but should be the length of the array of article ids.
+            // This cant be fixed until we have a get request that gets all article ids
+            // The current version causes a lot of lag, since we have to iterate through unnecessarily many ids that dont even exist
             for (i = 1; i <= 10; i++) {
                 await axios.get(API + "/articles/" + i)
                 .then((response)=>{
