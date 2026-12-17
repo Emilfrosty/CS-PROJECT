@@ -21,28 +21,22 @@
         <!---->
         <h1>News Website</h1>
         <div class="createArticleBox">
-          <h2>Create new article</h2>
-          <p>PUT FORM FOR ARTICLE CREATION HERE</p>
-
+          <h2>Create new article</h2>        
           <div>
-            <input title>
-          </div>
-
-          <form action="">
             <label for="createArticleTitle">Title:</label>
             <br>
-            <input id="createArticleTitle" type="Text">
+            <input v-model="createArticleTitle" id="createArticleTitle" type="Text">
             <br>
             <label for="createArticleDescription">Description: </label>
             <br>
-            <textarea id="createArticleDecription" placeholder="Description of the article"></textarea>
+            <textarea v-model="createArticleDescription" id="createArticleDecription" placeholder="Description of the article"></textarea>
             <br>
             <label for="createArticleContent">Content:</label>
             <br>
-            <textarea id="createArticleContent" placeholder="Content of the article"></textarea>
-          </form>
-
-          <button @click="postArticle('Test title', 'Test description', 'Test content', [2,3,4], [1])">TEST!</button>
+            <textarea v-model="createArticleContent" id="createArticleContent" placeholder="Content of the article"></textarea>
+            <br>
+            <button @click="postArticle(`${createArticleTitle}`,`${createArticleDescription}`,`${createArticleContent}`,[2,3,4],[1])">Create article</button>
+          </div>
         </div>
 
         <!-- Displays articles -->

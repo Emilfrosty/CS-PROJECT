@@ -14,6 +14,7 @@ a {
 .createArticleBox {
     border-style: solid;
     margin-top: 5px;
+    text-align: center;
 }
 
 .articleBox {
