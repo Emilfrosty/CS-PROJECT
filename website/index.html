@@ -25,17 +25,17 @@
           <div>
             <label for="createArticleTitle">Title:</label>
             <br>
-            <input v-model="createArticleTitle" id="createArticleTitle" type="Text">
+            <input v-model="createArticleTitle" id="createArticleTitle" type="Text" placeholder="Title of the article">
             <br>
             <label for="createArticleDescription">Description: </label>
             <br>
-            <textarea v-model="createArticleDescription" id="createArticleDecription" placeholder="Description of the article"></textarea>
+            <textarea v-model="createArticleDescription" id="createArticleDescription" placeholder="Description of the article"></textarea>
             <br>
             <label for="createArticleContent">Content:</label>
             <br>
             <textarea v-model="createArticleContent" id="createArticleContent" placeholder="Content of the article"></textarea>
             <br>
-            <button @click="postArticle(`${createArticleTitle}`,`${createArticleDescription}`,`${createArticleContent}`,[2,3,4],[1])">Create article</button>
+            <button @click="postArticle(`${createArticleTitle}`,`${createArticleDescription}`,`${createArticleContent}`,[2,3,4],[1])" id="createArticleButton">Create article</button>
           </div>
         </div>
 

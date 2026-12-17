@@ -7,6 +7,28 @@ a {
     color: inherit;
 }
 
+#createArticleTitle {
+    width: 80%;
+}
+
+#createArticleDescription {
+    width: 80%;
+    resize: none;
+    field-sizing: content;
+}
+
+#createArticleContent {
+    width: 80%;
+    min-height: 50px;
+    resize: none;
+    field-sizing: content;
+}
+
+#createArticleButton {
+    margin-top: 7px;
+    margin-bottom: 7px;
+}
+
 .app {
     white-space: pre-wrap;
 }
