@@ -29,6 +29,15 @@ a {
     margin-bottom: 7px;
 }
 
+#deleteArticleButton {
+    color: white;
+    background-color: red;
+}
+
+#deleteArticleButton:hover {
+    background-color: orangered;
+}
+
 .app {
     white-space: pre-wrap;
 }

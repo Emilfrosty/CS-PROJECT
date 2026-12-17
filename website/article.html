@@ -17,6 +17,7 @@
                 {{author.firstName}} {{author.lastName}}<span v-if="article.authors.indexOf(author) < article.authors.length-1">, </span>
             </span>
         </p>
+        <button id="deleteArticleButton" @click="deleteArticle()"> Delete article</button>
 
         <p class="content">{{article.content}}</p>
     </div>
