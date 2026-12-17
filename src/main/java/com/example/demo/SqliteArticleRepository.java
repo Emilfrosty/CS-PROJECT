@@ -105,7 +105,6 @@ public class SqliteArticleRepository implements ArticleRepository {
             return;
         }
 
-        // Indsæt kun eksisterende forfattere. Gentagne ID'er tæller én gang.
         Set<Integer> ids = new HashSet<>(authorIds);
         int inserted = db.sql("""
                 INSERT INTO ArticleWriters (articleID, authorID)
