@@ -115,6 +115,31 @@ const indexApp = {
             console.log(sortedArticles)
 
             this.articles = sortedArticles
+        },
+        async postArticle(title, description, content, authorIDs, categoryIDs) {
+            console.log("POST request (article)")
+            console.log("Title: " + title)
+            console.log("Description: " + description)
+            console.log("Content: " + content)
+            console.log("AuthorsIDs: " + authorIDs)
+            console.log("CategoryIDs: " + categoryIDs)
+            
+            await axios.post(API + "/articles", {
+                title: title,
+                description: description,
+                content: content,
+                authors: authorIDs,
+                categories: categoryIDs
+            })
+            .then((response)=>{
+                console.log(response.data)
+            })
+            .catch((error)=>{
+                console.error(error)
+            })
+            .finally(()=>{
+                console.log("Request completed")
+            })
         }
     },
     mounted(){
