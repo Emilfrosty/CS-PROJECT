@@ -141,4 +141,22 @@ public class SqliteArticleRepository implements ArticleRepository {
                     "Mindst ét kategori-ID findes ikke.");
         }
     }
+
+    @Override
+    @Transactional
+    public boolean deleteById(int articleId) {
+        db.sql("DELETE FROM ArticleWriters WHERE articleID = :id")
+                .param("id", articleId)
+                .update();
+
+        db.sql("DELETE FROM Art_Cat WHERE articleID = :id")
+                .param("id", articleId)
+                .update();
+
+        int deleted = db.sql("DELETE FROM Article WHERE articleID = :id")
+                .param("id", articleId)
+                .update();
+
+        return deleted == 1;
+    }
 }

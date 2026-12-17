@@ -36,9 +36,9 @@ class ArticlePostTest {
         List<Integer> categoryIds = List.of(1, 2);
 
         CreateArticle input = new CreateArticle(
-                "Testartikel fra JUnit",
-                "Vi tester oprettelse af en artikel.",
-                "Denne artikel blev sendt til API'et uden en hjemmeside.",
+                "Test",
+                "test",
+                "test",
                 authorIds,
                 categoryIds
         );
