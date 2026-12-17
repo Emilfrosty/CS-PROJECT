@@ -12,21 +12,7 @@
         <!-- {{responsedata}} -->
         <h1 class="title">{{article.title}}</h1>
         <p class="description">{{article.description}}</p>
-        <p class="authors">{{article.authors}}</p>
-
-        <!-- This version of the author display is broken, idk why -->
-        <!--
-        <p class="authors"> 
-            <span v-if="article.authors.length <= 3" v-for="author in article.authors" :key="author.authorId">
-                {{author.firstName}} {{author.lastName}}<span v-if="article.authors.indexOf(author) < article.authors.length-1">, </span>
-            </span>
-            <span v-else>
-                {{article.authors[0].firstName}} {{article.authors[0].lastName}} + {{article.authors.length-1}} more
-            </span>
-        </p>
-        -->
-
-        <p>
+        <p class="authors">
             <span v-for="author in article.authors" :key="author.authorId">
                 {{author.firstName}} {{author.lastName}}<span v-if="article.authors.indexOf(author) < article.authors.length-1">, </span>
             </span>
