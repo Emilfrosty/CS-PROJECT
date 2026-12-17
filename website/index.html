@@ -23,6 +23,25 @@
         <div class="createArticleBox">
           <h2>Create new article</h2>
           <p>PUT FORM FOR ARTICLE CREATION HERE</p>
+
+          <div>
+            <input title>
+          </div>
+
+          <form action="">
+            <label for="createArticleTitle">Title:</label>
+            <br>
+            <input id="createArticleTitle" type="Text">
+            <br>
+            <label for="createArticleDescription">Description: </label>
+            <br>
+            <textarea id="createArticleDecription" placeholder="Description of the article"></textarea>
+            <br>
+            <label for="createArticleContent">Content:</label>
+            <br>
+            <textarea id="createArticleContent" placeholder="Content of the article"></textarea>
+          </form>
+
           <button @click="postArticle('Test title', 'Test description', 'Test content', [2,3,4], [1])">TEST!</button>
         </div>
 
