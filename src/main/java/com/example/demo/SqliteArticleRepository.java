@@ -159,4 +159,15 @@ public class SqliteArticleRepository implements ArticleRepository {
 
         return deleted == 1;
     }
+
+    @Override
+    public List<Integer> findAllIds() {
+        return db.sql("""
+                SELECT ar.articleID
+                FROM Article ar
+                ORDER BY ar.articleID ASC
+                """)
+                .query(Integer.class)
+                .list();
+    }
 }

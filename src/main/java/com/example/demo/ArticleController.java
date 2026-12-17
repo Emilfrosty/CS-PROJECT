@@ -33,6 +33,11 @@ public class ArticleController {
         return ResponseEntity.of(articles.findById(articleId));
     }
 
+    @GetMapping("/ids")
+    public ResponseEntity<List<Integer>> get_articleIDs() {
+        return ResponseEntity.ok(articles.findAllIds());
+    }
+
     @DeleteMapping("/{articleId}")
     public ResponseEntity<Void> deleteArticle(@PathVariable("articleId") int articleId) {
         boolean deleted = articles.deleteById(articleId);
@@ -66,4 +71,5 @@ interface ArticleRepository {
     int create(CreateArticle input);
     Optional<Article> findById(int articleId);
     boolean deleteById(int articleId);
+    List<Integer> findAllIds();
 }

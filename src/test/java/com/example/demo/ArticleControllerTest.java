@@ -92,5 +92,11 @@ class ArticleControllerTest {
         public boolean deleteById(int articleId) {
             throw new UnsupportedOperationException("DELETE testes separat i ArticleDeleteTest.");
         }
+    
+    
+     @Override
+        public List<Integer> findAllIds() {
+            return List.of(42);
+        }
     }
 }
