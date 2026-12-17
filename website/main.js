@@ -60,6 +60,24 @@ const articleApp = {
             .catch((error)=>{
                 console.log(error)
             })
+        },
+        async deleteArticle() {
+            const queryString = window.location.search;
+            //console.log(queryString);
+            const urlParams = new URLSearchParams(queryString);
+            articleID = urlParams.get("articleID")
+            //console.log(articleID)
+
+            await axios.delete(API + "/articles/" + articleID)
+            .then((response)=>{
+                console.log(response.data)
+            })
+            .catch((error)=>{
+                console.error(error)
+            })
+            .finally(()=>{
+                console.log("Delete request completed.")
+            })
         }
     },
     mounted(){
@@ -138,7 +156,7 @@ const indexApp = {
                 console.error(error)
             })
             .finally(()=>{
-                console.log("Request completed")
+                console.log("Post request completed")
             })
         }
     },
