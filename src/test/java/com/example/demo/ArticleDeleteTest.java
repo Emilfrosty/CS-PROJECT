@@ -16,7 +16,7 @@ class ArticleDeleteTest {
 
     @Test
     void deleteArticleFromSqlite() {
-        int articleId = ; //id for the article to delete
+        int articleId = 2; //id for the article to delete
 
         System.out.println("DELETE /api/articles/" + articleId);
 
