@@ -42,6 +42,10 @@ a {
     white-space: pre-wrap;
 }
 
+.websiteHeader {
+    text-align: center;
+}
+
 .createArticleBox {
     border-style: solid;
     margin-top: 5px;
