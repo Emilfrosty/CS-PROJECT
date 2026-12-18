@@ -77,6 +77,7 @@ const articleApp = {
             })
             .finally(()=>{
                 console.log("Delete request completed.")
+                window.location.replace("index.html")
             })
         }
     },
@@ -150,6 +151,7 @@ const indexApp = {
             })
             .then((response)=>{
                 console.log(response.data)
+                window.location.replace("article.html?articleID="+response.data.articleId)
             })
             .catch((error)=>{
                 console.error(error)
