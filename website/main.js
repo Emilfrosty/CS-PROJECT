@@ -145,8 +145,8 @@ const indexApp = {
                 title: title,
                 description: description,
                 content: content,
-                authors: authorIDs,
-                categories: categoryIDs
+                authorIds: authorIDs,
+                categoryIds: categoryIDs
             })
             .then((response)=>{
                 console.log(response.data)
