@@ -22,11 +22,6 @@ const API = "http://127.0.0.1:8080/api" // Actual API
 const articleApp = {
     data() {
         return {
-            //responsedata: {},
-            //title: {},
-            //description: {},
-            //author: {},
-            //content: {},
             article: {}
         }
     },
@@ -35,32 +30,15 @@ const articleApp = {
         async getArticle(articleID) {
             await axios.get(API + "/articles/" + articleID)
             .then((response)=>{
-                this.responsedata = response.data // For testing purposes
                 this.article = response.data
-
-                /*
-                this.title = response.data.title
-                this.description = response.data.description
-
-                // For loop adding all the author names to this.authors
-                this.authors = ""
-                for (i = 0; i < response.data.authors.length; i++) {
-                    this.authors += response.data.authors[i].firstName
-                    this.authors += " "
-                    this.authors += response.data.authors[i].lastName
-                    if (i+1 < response.data.authors.length) {
-                        this.authors += ", "
-                    }
-                }
-                
-                this.content = response.data.content
-                */
                 document.title = response.data.title; // Changes the <title> tag
             })
             .catch((error)=>{
                 console.log(error)
             })
         },
+
+        // Delete article
         async deleteArticle() {
             const queryString = window.location.search;
             //console.log(queryString);
@@ -89,6 +67,7 @@ const articleApp = {
         articleID = urlParams.get("articleID")
         console.log(articleID)
 
+        // Calls getArticle with the articleID from the URL
         this.getArticle(articleID)
     }
 }
@@ -102,7 +81,6 @@ const indexApp = {
     methods: {
         async getArticles() {
             let articles = [
-                //"articles":[]
             ]
             
             // Used to store articleIDs
