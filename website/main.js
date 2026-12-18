@@ -17,57 +17,28 @@ const jsonObject = JSON.parse(jsonDummyData);
 
 
 
-const testAPI = "https://api.adviceslip.com/advice" // WIP, add API path here
 const API = "http://127.0.0.1:8080/api" // Actual API
 
-const app = {
+const articleApp = {
     data() {
         return {
-            responsedata: {},
-            title: {},
-            description: {},
-            author: {},
-            content: {}
+            //responsedata: {},
+            //title: {},
+            //description: {},
+            //author: {},
+            //content: {},
+            article: {}
         }
     },
     methods: {
-        // Test API method
-        async fetchTestAPI() {
-            await axios.get(testAPI)
-            .then((response)=>{
-                console.log("Repsonse!!")
-                //this.responsedata = response.data // For testing purposes
-                this.title = jsonObject.title
-                this.description = jsonObject.description
-
-                // For loop adding all the author names to this.authors
-                this.authors = ""
-                for (i = 0; i < jsonObject.authors.length; i++) {
-                    this.authors += jsonObject.authors[i].firstName
-                    this.authors += " "
-                    this.authors += jsonObject.authors[i].lastName
-                    if (i+1 < jsonObject.authors.length) {
-                        this.authors += ", "
-                    }
-                }
-                
-                this.content = jsonObject.content
-
-                document.title = jsonObject.title; // Changes the <title> tag
-            })
-            .catch((error)=>{
-                console.log(error)
-                this.responsedata = "testERROR"
-            })
-            // This is where we fetch the api
-        },
-
         // Get article
         async getArticle(articleID) {
             await axios.get(API + "/articles/" + articleID)
             .then((response)=>{
                 this.responsedata = response.data // For testing purposes
+                this.article = response.data
 
+                /*
                 this.title = response.data.title
                 this.description = response.data.description
 
@@ -83,22 +54,119 @@ const app = {
                 }
                 
                 this.content = response.data.content
-
+                */
                 document.title = response.data.title; // Changes the <title> tag
             })
             .catch((error)=>{
                 console.log(error)
             })
+        },
+        async deleteArticle() {
+            const queryString = window.location.search;
+            //console.log(queryString);
+            const urlParams = new URLSearchParams(queryString);
+            articleID = urlParams.get("articleID")
+            //console.log(articleID)
+
+            await axios.delete(API + "/articles/" + articleID)
+            .then((response)=>{
+                console.log(response.data)
+            })
+            .catch((error)=>{
+                console.error(error)
+            })
+            .finally(()=>{
+                console.log("Delete request completed.")
+            })
         }
     },
     mounted(){
-        console.log("Mounted!")
-        //this.fetchTestAPI()
-        this.getArticle(3)
+        // Gets articleID parameter from url
+        const queryString = window.location.search;
+        console.log(queryString);
+        const urlParams = new URLSearchParams(queryString);
+        articleID = urlParams.get("articleID")
+        console.log(articleID)
+
+        this.getArticle(articleID)
     }
-  }
+}
 
-const mountedApp = Vue.createApp(app).mount('#app')
+const indexApp = {
+    data() {
+        return {
+            articles: {}
+        }
+    },
+    methods: {
+        async getArticles() {
+            let articles = [
+                //"articles":[]
+            ]
+            
+            // Debug test
+            /*await axios.get(API + "/articles/")
+            .then((response)=>{
+                console.log(response.data)
+            })
+            .catch((error)=>{
+                console.log("Help our code is cooked")
+                console.log(error)
+            })*/
 
+            
+            // This for loop is currently set to loop until a hardcoded number (10), but should be the length of the array of article ids.
+            // This cant be fixed until we have a get request that gets all article ids
+            // The current version causes a lot of lag, since we have to iterate through unnecessarily many ids that dont even exist
+            for (i = 1; i <= 10; i++) {
+                await axios.get(API + "/articles/" + i)
+                .then((response)=>{
+                    articles.push(response.data)
+                })
+                .catch((error)=>{
+                    console.log(error)
+                })
+            }
+            
+            // Reverses the order of the articles
+            let sortedArticles = articles.reverse();
+            console.log(sortedArticles)
+
+            this.articles = sortedArticles
+        },
+        async postArticle(title, description, content, authorIDs, categoryIDs) {
+            console.log("POST request (article)")
+            console.log("Title: " + title)
+            console.log("Description: " + description)
+            console.log("Content: " + content)
+            console.log("AuthorsIDs: " + authorIDs)
+            console.log("CategoryIDs: " + categoryIDs)
+            
+            await axios.post(API + "/articles", {
+                title: title,
+                description: description,
+                content: content,
+                authors: authorIDs,
+                categories: categoryIDs
+            })
+            .then((response)=>{
+                console.log(response.data)
+            })
+            .catch((error)=>{
+                console.error(error)
+            })
+            .finally(()=>{
+                console.log("Post request completed")
+            })
+        }
+    },
+    mounted(){
+        this.getArticles()
+    }
+}
+
+
+const mountedArticleApp = Vue.createApp(articleApp).mount('#articleApp')
+const mountedIndexApp = Vue.createApp(indexApp).mount("#indexApp")
 
   
