@@ -1,132 +1,173 @@
 package com.example.demo;
 
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.time.Instant;
+import java.util.HashSet;
+import java.util.LinkedHashSet;
+import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
-import tools.jackson.databind.json.JsonMapper;
 
 @Repository
 public class SqliteArticleRepository implements ArticleRepository {
     private final JdbcClient db;
-    private final JsonMapper mapper;
 
-    public SqliteArticleRepository(JdbcClient db, JsonMapper mapper) {
+    public SqliteArticleRepository(JdbcClient db) {
         this.db = db;
-        this.mapper = mapper;
     }
-
 
     @Override
     public Optional<Article> findById(int articleId) {
         return db.sql("""
-                SELECT json_object(
-                    'articleId', a.articleID,
-                    'title', a.title,
-                    'description', a.description,
-                    'content', a.content,
-                    'publishedAt', a.publishedAt,
-                    'authors', (
-                        SELECT json_group_array(json_object(
-                            'authorId', authorID,
-                            'firstName', firstName,
-                            'lastName', lastName
-                        ))
-                        FROM (
-                            SELECT au.authorID, au.firstName, au.lastName
-                            FROM ArticleWriters w
-                            JOIN Author au ON au.authorID = w.authorID
-                            WHERE w.articleID = a.articleID
-                            ORDER BY au.authorID
-                        )
-                    ),
-                    'categoryIds', (
-                        SELECT json_group_array(categoryID)
-                        FROM (
-                            SELECT c.categoryID
-                            FROM "Art_Cat" c
-                            WHERE c.articleID = a.articleID
-                            ORDER BY c.categoryID
-                        )
-                    )
-                )
-                FROM Article a
-                WHERE a.articleID = :id
+                SELECT ar.articleID, ar.title, ar.description, ar.content, ar.publishedAt,
+                       au.authorID, au.firstName, au.lastName, ac.categoryID
+                FROM Article ar
+                LEFT JOIN ArticleWriters aw ON aw.articleID = ar.articleID
+                LEFT JOIN Author au ON au.authorID = aw.authorID
+                LEFT JOIN Art_Cat ac ON ac.articleID = ar.articleID
+                WHERE ar.articleID = :id
+                ORDER BY au.authorID, ac.categoryID
                 """)
                 .param("id", articleId)
-                .query(String.class)
-                .optional()
-                .map(json -> mapper.readValue(json, Article.class));
+                .query(this::readArticle);
+    }
+
+    
+    private Optional<Article> readArticle(ResultSet rows) throws SQLException {
+        if (!rows.next()) {
+            return Optional.empty();
+        }
+
+        int articleId = rows.getInt("articleID");
+        String title = rows.getString("title");
+        String description = rows.getString("description");
+        String content = rows.getString("content");
+        String publishedAt = rows.getString("publishedAt");
+
+        Set<Author> authors = new LinkedHashSet<>();
+        Set<Integer> categoryIds = new LinkedHashSet<>();
+
+        // List<Author> authors = new ArrayList<>();
+        // List<Integer> categoryIds = new ArrayList<>();
+
+        do {
+            int authorId = rows.getInt("authorID");
+            if (!rows.wasNull()) {
+                authors.add(new Author(authorId, rows.getString("firstName"),
+                        rows.getString("lastName")));
+            }
+
+            int categoryId = rows.getInt("categoryID");
+            if (!rows.wasNull()) {
+                categoryIds.add(categoryId);
+            }
+        } while (rows.next());
+
+        return Optional.of(new Article(articleId, title, description, content,
+                List.copyOf(authors), List.copyOf(categoryIds), publishedAt));
     }
 
     @Override
+    @Transactional
     public int create(CreateArticle input) {
-        throw new ResponseStatusException(HttpStatus.NOT_IMPLEMENTED,
-                "Oprettelse af artikler i SQLite er endnu ikke implementeret.");
-    }
-}
+        if (input.title() == null || input.title().isBlank()
+                || input.content() == null || input.content().isBlank()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                    "Artiklen skal have en titel og en tekst.");
+        }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-//prøv at lave 1 kald i stedet for 3
-/*@Transactional
-    public Optional<Article> findById(int articleId) {
-        return db.sql("""
-                SELECT title, description, content, publishedAt
-                FROM Article
-                WHERE articleID = :id
+        int articleId = db.sql("""
+                INSERT INTO Article (title, description, content, publishedAt)
+                VALUES (:title, :description, :content, :publishedAt)
+                RETURNING articleID
                 """)
-                .param("id", articleId)
-                .query(ArticleFields.class)
-                .optional()
-                .map(row -> new Article(
-                        articleId, row.title(), row.description(), row.content(),
-                        findAuthors(articleId), findCategoryIds(articleId), row.publishedAt()
-                ));
+                .param("title", input.title())
+                .param("description", input.description())
+                .param("content", input.content())
+                .param("publishedAt", Instant.now().toString())
+                .query(Integer.class)
+                .single();
+
+        addAuthors(articleId, input.authorIds());
+        addCategories(articleId, input.categoryIds());
+        return articleId;
     }
 
-    private List<Author> findAuthors(int articleId) {
-        return db.sql("""
-                SELECT a.authorID AS authorId, a.firstName, a.lastName
-                FROM ArticleWriters AS w
-                JOIN Author AS a ON a.authorID = w.authorID
-                WHERE w.articleID = :id
-                ORDER BY a.authorID
+    private void addAuthors(int articleId, List<Integer> authorIds) {
+        if (authorIds == null || authorIds.isEmpty()) {
+            return;
+        }
+
+        Set<Integer> ids = new HashSet<>(authorIds);
+        int inserted = db.sql("""
+                INSERT INTO ArticleWriters (articleID, authorID)
+                SELECT :articleId, authorID FROM Author
+                WHERE authorID IN (:ids)
                 """)
-                .param("id", articleId)
-                .query(Author.class)
-                .list();
+                .param("articleId", articleId)
+                .param("ids", ids)
+                .update();
+
+        if (inserted != ids.size()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                    "Mindst ét forfatter-ID findes ikke.");
+        }
     }
 
-    private List<Integer> findCategoryIds(int articleId) {
-        return db.sql("""
-                SELECT categoryID
-                FROM ArticleCategories
-                WHERE articleID = :id
-                ORDER BY categoryID
+    private void addCategories(int articleId, List<Integer> categoryIds) {
+        if (categoryIds == null || categoryIds.isEmpty()) {
+            return;
+        }
+
+        Set<Integer> ids = new HashSet<>(categoryIds);
+        int inserted = db.sql("""
+                INSERT INTO Art_Cat (articleID, categoryID)
+                SELECT :articleId, categoryID FROM Category
+                WHERE categoryID IN (:ids)
                 """)
+                .param("articleId", articleId)
+                .param("ids", ids)
+                .update();
+
+        if (inserted != ids.size()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                    "Mindst ét kategori-ID findes ikke.");
+        }
+    }
+
+    @Override
+    @Transactional
+    public boolean deleteById(int articleId) {
+        db.sql("DELETE FROM ArticleWriters WHERE articleID = :id")
                 .param("id", articleId)
+                .update();
+
+        db.sql("DELETE FROM Art_Cat WHERE articleID = :id")
+                .param("id", articleId)
+                .update();
+
+        int deleted = db.sql("DELETE FROM Article WHERE articleID = :id")
+                .param("id", articleId)
+                .update();
+
+        return deleted == 1;
+    }
+
+    @Override
+    public List<Integer> findAllIds() {
+        return db.sql("""
+                SELECT ar.articleID
+                FROM Article ar
+                ORDER BY ar.articleID ASC
+                """)
                 .query(Integer.class)
                 .list();
     }
-
-    private record ArticleFields(String title, String description, String content, String publishedAt) {}
-*/
+}

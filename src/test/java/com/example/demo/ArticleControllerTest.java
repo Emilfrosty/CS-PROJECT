@@ -87,5 +87,16 @@ class ArticleControllerTest {
                     "2026-10-20T16:48:00Z"
             ));
         }
+
+        @Override
+        public boolean deleteById(int articleId) {
+            throw new UnsupportedOperationException("DELETE testes separat i ArticleDeleteTest.");
+        }
+    
+    
+     @Override
+        public List<Integer> findAllIds() {
+            return List.of(42);
+        }
     }
 }
