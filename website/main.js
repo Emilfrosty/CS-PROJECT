@@ -60,6 +60,7 @@ const indexApp = {
         }
     },
     methods: {
+        // Get all articles in reverse order by article ID
         async getArticles() {
             let articles = [
             ]
@@ -93,6 +94,8 @@ const indexApp = {
 
             this.articles = articles
         },
+
+        // Post new article
         async postArticle(title, description, content, authorIDs, categoryIDs) {
             console.log("POST request (article)")
             console.log("Title: " + title)
