@@ -104,22 +104,25 @@ const indexApp = {
                 //"articles":[]
             ]
             
-            // Debug test
-            /*await axios.get(API + "/articles/")
+            // Used to store articleIDs
+            let articleIDs
+
+            // Gets all article ids
+            await axios.get(API + "/articles/ids")
             .then((response)=>{
-                console.log(response.data)
+                articleIDs = response.data
+                console.log(articleIDs)
             })
             .catch((error)=>{
-                console.log("Help our code is cooked")
                 console.log(error)
-            })*/
+            })
 
-            
-            // This for loop is currently set to loop until a hardcoded number (10), but should be the length of the array of article ids.
-            // This cant be fixed until we have a get request that gets all article ids
-            // The current version causes a lot of lag, since we have to iterate through unnecessarily many ids that dont even exist
-            for (i = 1; i <= 10; i++) {
-                await axios.get(API + "/articles/" + i)
+            // Reverses order of articleIDs
+            articleIDs.reverse()
+
+            // Loops through all articleIDs and gets their articles
+            for (i = 0; i < articleIDs.length; i++) {
+                await axios.get(API + "/articles/" + articleIDs[i])
                 .then((response)=>{
                     articles.push(response.data)
                 })
@@ -127,12 +130,8 @@ const indexApp = {
                     console.log(error)
                 })
             }
-            
-            // Reverses the order of the articles
-            let sortedArticles = articles.reverse();
-            console.log(sortedArticles)
 
-            this.articles = sortedArticles
+            this.articles = articles
         },
         async postArticle(title, description, content, authorIDs, categoryIDs) {
             console.log("POST request (article)")
