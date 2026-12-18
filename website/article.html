@@ -9,16 +9,18 @@
   </head>
   <body>
     <div class="app" style="margin: auto; width: 50%" id="articleApp">
-        <!-- {{responsedata}} -->
+        <!--{{article}}-->
         <h1 class="title">{{article.title}}</h1>
+        <p class="publishedAt">{{article.publishedAt}}</p>
         <p class="description">{{article.description}}</p>
         <p class="authors">
             <span v-for="author in article.authors" :key="author.authorId">
                 {{author.firstName}} {{author.lastName}}<span v-if="article.authors.indexOf(author) < article.authors.length-1">, </span>
             </span>
         </p>
-        <button id="deleteArticleButton" @click="deleteArticle()"> Delete article</button>
 
+        <button id="deleteArticleButton" @click="deleteArticle()"> Delete article</button>
+        
         <p class="content">{{article.content}}</p>
     </div>
 
