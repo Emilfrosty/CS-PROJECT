@@ -35,7 +35,7 @@ a {
 }
 
 #deleteArticleButton:hover {
-    background-color: orangered;
+    background-color: rgb(236, 120, 120);
 }
 
 .app {
