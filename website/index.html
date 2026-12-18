@@ -3,23 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <title>News website</title>
-    <!-- Import Styles -->
-    <!--<link rel="stylesheet" href="./assets/styles.css" /> -->
     <link rel="stylesheet" href="./style.css">
   </head>
   <body>
     <div class="app" style="margin: auto; width: 50%" id="indexApp">
-        <!-- {{responsedata}} 
-        <h1 class="title">{{title}}</h1>
-        <p class="description">{{description}}</p>
-        <p class="authors">{{authors}}</p>
-        <p class="content">{{content}}</p>
-        -->
-
         <!--{{articles}}-->
 
-        <!---->
-        <h1>News Website</h1>
+        <h1 class="websiteHeader"><a href="index.html">News Website</a></h1>
+
+        <!-- Test form to create a new article -->
         <div class="createArticleBox">
           <h2>Create new article</h2>        
           <div>
@@ -43,9 +35,9 @@
         <div v-for="article in articles" :key="article.articleId">
           <div class="articleBox">
             <p class="title">
-              <!--<a href="article.html?articleID=3">{{article.title}}</a>-->
               <a v-bind:href="`article.html?articleID=${article.articleId}`">{{article.title}}</a>
             </p>
+            <p class="publishedAt">{{article.publishedAt}}</p>
             
             <p class="description">{{article.description}}</p>
 
@@ -61,10 +53,6 @@
             </p>
           </div>
         </div>
-      
-        <!--<p class="description" v-for="value in "></p>-->
-
-        <!--<p v-for="article in articles">{{articles}}</p>-->
     </div>
 
 
@@ -77,12 +65,5 @@
 
     <!-- Import App -->
     <script src="./main.js"></script>
-
-    <!-- Mount App -->
-    <!--
-    <script>
-      const mountedApp = app.mount('#app')
-    </script>
-    -->
   </body>
 </html>
