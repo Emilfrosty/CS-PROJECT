@@ -1,37 +1,37 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <title>News article</title>
-    <link rel="stylesheet" href="./style.css">
-  </head>
-  <body>
-    <div class="app" style="margin: auto; width: 50%" id="articleApp">
-        <!--{{article}}-->
-        <h1 class="websiteHeader"><a href="index.html">News Website</a></h1>
-        <h2 class="title">{{article.title}}</h1>
-        <p class="publishedAt">{{article.publishedAt}}</p>
-        <p class="description">{{article.description}}</p>
-        <p class="authors">
-            <span v-for="author in article.authors" :key="author.authorId">
-                {{author.firstName}} {{author.lastName}}<span v-if="article.authors.indexOf(author) < article.authors.length-1">, </span>
-            </span>
-        </p>
+    <head>
+        <meta charset="UTF-8" />
+        <title>News article</title>
+        <link rel="stylesheet" href="./style.css">
+    </head>
+    <body>
+        <div class="app" style="margin: auto; width: 50%" id="articleApp">
+            <!--{{article}}-->
+            <h1 class="websiteHeader"><a href="index.html">News Website</a></h1>
+            <h2 class="title">{{article.title}}</h1>
+            <p class="publishedAt">{{article.publishedAt}}</p>
+            <p class="description">{{article.description}}</p>
+            <p class="authors">
+                <span v-for="author in article.authors" :key="author.authorId">
+                    {{author.firstName}} {{author.lastName}}<span v-if="article.authors.indexOf(author) < article.authors.length-1">, </span>
+                </span>
+            </p>
 
-        <button id="deleteArticleButton" @click="deleteArticle()"> Delete article</button>
-        
-        <p class="content">{{article.content}}</p>
-    </div>
+            <button id="deleteArticleButton" @click="deleteArticle()"> Delete article</button>
+            
+            <p class="content">{{article.content}}</p>
+        </div>
 
 
 
-    <!-- Import Axios -->
-    <script src="https://unpkg.com/axios@1.20.0/dist/axios.min.js"></script>
+        <!-- Import Axios -->
+        <script src="https://unpkg.com/axios@1.20.0/dist/axios.min.js"></script>
 
-    <!-- Import Vue.js -->
-    <script src="https://unpkg.com/vue@3.0.11/dist/vue.global.js"></script>
+        <!-- Import Vue.js -->
+        <script src="https://unpkg.com/vue@3.0.11/dist/vue.global.js"></script>
 
-    <!-- Import App -->
-    <script src="./main.js"></script>
-  </body>
+        <!-- Import App -->
+        <script src="./main.js"></script>
+    </body>
 </html>
