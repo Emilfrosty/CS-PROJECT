@@ -7,52 +7,52 @@
   </head>
   <body>
     <div class="app" style="margin: auto; width: 50%" id="indexApp">
-        <!--{{articles}}-->
+      <!--{{articles}}-->
 
-        <h1 class="websiteHeader"><a href="index.html">News Website</a></h1>
+      <h1 class="websiteHeader"><a href="index.html">News Website</a></h1>
 
-        <!-- Test form to create a new article -->
-        <div class="createArticleBox">
-          <h2>Create new article</h2>        
-          <div>
-            <label for="createArticleTitle">Title:</label>
-            <br>
-            <input v-model="createArticleTitle" id="createArticleTitle" type="Text" placeholder="Title of the article">
-            <br>
-            <label for="createArticleDescription">Description: </label>
-            <br>
-            <textarea v-model="createArticleDescription" id="createArticleDescription" placeholder="Description of the article"></textarea>
-            <br>
-            <label for="createArticleContent">Content:</label>
-            <br>
-            <textarea v-model="createArticleContent" id="createArticleContent" placeholder="Content of the article"></textarea>
-            <br>
-            <button @click="postArticle(`${createArticleTitle}`,`${createArticleDescription}`,`${createArticleContent}`,[2,3,4],[1])" id="createArticleButton">Create article</button>
-          </div>
+      <!-- Test form to create a new article -->
+      <div class="createArticleBox">
+        <h2>Create new article</h2>        
+        <div>
+          <label for="createArticleTitle">Title:</label>
+          <br>
+          <input v-model="createArticleTitle" id="createArticleTitle" type="Text" placeholder="Title of the article">
+          <br>
+          <label for="createArticleDescription">Description: </label>
+          <br>
+          <textarea v-model="createArticleDescription" id="createArticleDescription" placeholder="Description of the article"></textarea>
+          <br>
+          <label for="createArticleContent">Content:</label>
+          <br>
+          <textarea v-model="createArticleContent" id="createArticleContent" placeholder="Content of the article"></textarea>
+          <br>
+          <button @click="postArticle(`${createArticleTitle}`,`${createArticleDescription}`,`${createArticleContent}`,[2,3,4],[1])" id="createArticleButton">Create article</button>
         </div>
+      </div>
 
-        <!-- Displays articles -->
-        <div v-for="article in articles" :key="article.articleId">
-          <div class="articleBox">
-            <p class="title">
-              <a v-bind:href="`article.html?articleID=${article.articleId}`">{{article.title}}</a>
-            </p>
-            <p class="publishedAt">{{article.publishedAt}}</p>
-            
-            <p class="description">{{article.description}}</p>
+      <!-- Displays articles -->
+      <div v-for="article in articles" :key="article.articleId">
+        <div class="articleBox">
+          <p class="title">
+            <a v-bind:href="`article.html?articleID=${article.articleId}`">{{article.title}}</a>
+          </p>
+          <p class="publishedAt">{{article.publishedAt}}</p>
+          
+          <p class="description">{{article.description}}</p>
 
-            <p class="authors"> 
-              <!--If there are 2 or fewer authors, write all their names comma separated-->
-              <span v-if="article.authors.length <= 2" v-for="author in article.authors" :key="author.authorId">
-                {{author.firstName}} {{author.lastName}}<span v-if="article.authors.indexOf(author) < article.authors.length-1">, </span>
-              </span>
-              <!--Else, write the first name + how many more authors there are-->
-              <span v-else>
-                {{article.authors[0].firstName}} {{article.authors[0].lastName}} + {{article.authors.length-1}} more
-              </span>
-            </p>
-          </div>
+          <p class="authors"> 
+            <!--If there are 2 or fewer authors, write all their names comma separated-->
+            <span v-if="article.authors.length <= 2" v-for="author in article.authors" :key="author.authorId">
+              {{author.firstName}} {{author.lastName}}<span v-if="article.authors.indexOf(author) < article.authors.length-1">, </span>
+            </span>
+            <!--Else, write the first name + how many more authors there are-->
+            <span v-else>
+              {{article.authors[0].firstName}} {{article.authors[0].lastName}} + {{article.authors.length-1}} more
+            </span>
+          </p>
         </div>
+      </div>
     </div>
 
 
