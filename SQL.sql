@@ -6,49 +6,49 @@
 
 PRAGMA foreign_keys = ON;
 
-/* CREATE TABLE Author (
+CREATE TABLE Author (
     AuthorID INTEGER PRIMARY KEY,
     firstName TEXT NOT NULL,
     lastName TEXT NOT NULL
-); */
+);
 
 
-/* CREATE TABLE Article (
+CREATE TABLE Article (
     ArticleID INTEGER PRIMARY KEY, 
     Title TEXT NOT NULL,
     description TEXT NOT NULL,
     content TEXT NOT NULL,
     publishedAt TEXT NOT NULL
-);  */
+); 
 
-/* CREATE TABLE Category (
+CREATE TABLE Category (
     CategoryID INTEGER PRIMARY KEY,
     Name TEXT NOT NULL,
     active BOOLEAN
-);  */
+); 
 
-/* CREATE TABLE ArticleWriters (
+CREATE TABLE ArticleWriters (
     AuthorID INTEGER NOT NULL REFERENCES Author(AuthorID),
     ArticleID INTEGER NOT NULL REFERENCES Article(ArticleID),
     PRIMARY KEY (ArticleID, authorID)
-    ); */
-/* 
+    );
+
 CREATE TABLE Art_Cat (
     ArticleID INTEGER NOT NULL REFERENCES Article(ArticleID),
     CategoryID INTEGER NOT NULL REFERENCES Category(CategoryID),
     PRIMARY KEY (ArticleID, CategoryID)
-    ); */
+    );
 
 
-/* INSERT INTO Author (AuthorID, firstName, lastName)
+INSERT INTO Author (AuthorID, firstName, lastName)
     VALUES 
     (1, "John", "Software"),
     (2, "Emil", "Frost"),
     (3, "Mikkel", "Poulsen"),
-    (4, "Nova", "Sewerin"); */
+    (4, "Nova", "Sewerin");
 
 
-/* INSERT INTO Article (ArticleID, Title, description, content, publishedAt)
+INSERT INTO Article (ArticleID, Title, description, content, publishedAt)
     VALUES 
     (1, 'Learing to cooperate with imaginary people', 
 
@@ -72,15 +72,15 @@ CREATE TABLE Art_Cat (
     
     'The way to integrate all these 3 components is quite simple. You make a database, you code an API and you code your frontend. Simple.',
 
-    '2026-12-3'); */
+    '2026-12-3');
 
 
- /* INSERT INTO Category (categoryID, Name, active)
+ INSERT INTO Category (categoryID, Name, active)
     VALUES
     (1, "Psychology", true),
-    (2, "Computer science", false);  */ 
+    (2, "Computer science", false);  
 
-/* INSERT INTO ArticleWriters(authorID, articleID)
+INSERT INTO ArticleWriters(authorID, articleID)
     VALUES
     (1,1),
     (2,1),
@@ -88,11 +88,11 @@ CREATE TABLE Art_Cat (
     (4,2),
     (2,3),
     (3,3),
-    (4,3); */
+    (4,3);
 
-/* INSERT INTO Art_Cat(ArticleID, CategoryID)
+INSERT INTO Art_Cat(ArticleID, CategoryID)
     VALUES 
     (1,1),
     (1,2),
     (2,2),
-    (3,2); */
+    (3,2);
